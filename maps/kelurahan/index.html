@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="initial-scale=1,user-scalable=no,maximum-scale=1,width=device-width">
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <link rel="stylesheet" href="./resources/ol.css">
+        <link rel="stylesheet" href="resources/fontawesome-all.min.css">
+        <link href="resources/photon-geocoder-autocomplete.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="./resources/ol-layerswitcher.css">
+        <link rel="stylesheet" href="./resources/qgis2web.css">
+        <style>
+        html, body {
+            background-color: #ffffff;
+        }
+        .ol-control > * {
+            background-color: #f8f8f8!important;
+            color: #444444!important;
+            border-radius: 0px;
+        }
+        .ol-attribution a, .gcd-gl-input::placeholder, .search-layer-input-search::placeholder {
+            color: #444444!important;
+        }
+        .search-layer-input-search {
+            background-color: #f8f8f8!important;
+        }
+        .ol-control > *:focus, .ol-control >*:hover {
+            background-color: rgba(248, 248, 248, 0.7)!important;
+        } 
+        .ol-control {
+            background-color: rgba(255,255,255,.4) !important;
+            padding: 2px !important;
+        } 
+        </style>
+
+        <link rel="stylesheet" href="./custom_code/custom.css">
+        <style>
+        #map {
+            width: 875px;
+            height: 438px;
+        }
+        </style>
+        <title></title>
+        <head>
+    <meta charset="UTF-8">
+    <title>Peta Kelurahan Sumampir</title>
+
+    <!-- CSS bawaan OpenLayers dan qgis2web -->
+    <link rel="stylesheet" href="./resources/ol.css">
+    <link rel="stylesheet" href="./resources/qgis2web.css">
+
+    <!-- CSS RESPONSIVE PETA -->
+    <style>
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        #map {
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+        }
+    </style>
+    </head>
+    <body>
+        <div id="map">
+            <div id="popup" class="ol-popup">
+                <a href="#" id="popup-closer" class="ol-popup-closer"></a>
+                <div id="popup-content"></div>
+            </div>
+        </div>
+        <script src="resources/qgis2web_expressions.js"></script>
+        <script src="./resources/functions.js"></script>
+        <script src="./resources/ol.js"></script>
+        <script src="./resources/ol-layerswitcher.js"></script>
+        <script src="resources/photon-geocoder-autocomplete.min.js"></script>
+        <script src="resources/olms.js"></script>
+        <script src="layers/RT_0.js"></script><script src="layers/RW_1.js"></script><script src="layers/Sawah_2.js"></script><script src="layers/Makam_3.js"></script><script src="layers/JalanKabupaten_4.js"></script><script src="layers/Fixedgeometries_5.js"></script><script src="layers/JalanDesa_6.js"></script><script src="layers/Pendidikan_7.js"></script><script src="layers/TempatIbadah_8.js"></script><script src="layers/Penginapan_9.js"></script><script src="layers/Sungai_10.js"></script><script src="layers/Pemerintahan_11.js"></script><script src="layers/Shop_12.js"></script><script src="layers/Kesehatan_13.js"></script><script src="layers/FoodDrink_14.js"></script><script src="layers/Gang_15.js"></script>
+        <script src="styles/RT_0_style.js"></script><script src="styles/RW_1_style.js"></script><script src="styles/Sawah_2_style.js"></script><script src="styles/Makam_3_style.js"></script><script src="styles/JalanKabupaten_4_style.js"></script><script src="styles/Fixedgeometries_5_style.js"></script><script src="styles/JalanDesa_6_style.js"></script><script src="styles/Pendidikan_7_style.js"></script><script src="styles/TempatIbadah_8_style.js"></script><script src="styles/Penginapan_9_style.js"></script><script src="styles/Sungai_10_style.js"></script><script src="styles/Pemerintahan_11_style.js"></script><script src="styles/Shop_12_style.js"></script><script src="styles/Kesehatan_13_style.js"></script><script src="styles/FoodDrink_14_style.js"></script><script src="styles/Gang_15_style.js"></script>
+        <script src="./layers/layers.js" type="text/javascript"></script> 
+        <script src="./resources/Autolinker.min.js"></script>
+        <script src="./resources/qgis2web.js"></script>
+        <script src="./custom_code/custom.js"></script>
+
+<script>
+// ========================================
+// AUTO ZOOM KE SELURUH WILAYAH KELURAHAN
+// ========================================
+
+window.addEventListener('load', function () {
+
+    setTimeout(function () {
+
+        if (typeof map === 'undefined') {
+            return;
+        }
+
+        // Mengambil layer RT sebagai acuan wilayah
+        var targetLayer = null;
+
+        if (typeof lyr_RT_0 !== 'undefined') {
+            targetLayer = lyr_RT_0;
+        }
+
+        // Pastikan layer tersedia
+        if (!targetLayer || !targetLayer.getSource()) {
+            console.error('Layer RT tidak ditemukan.');
+            return;
+        }
+
+        // Perbarui ukuran peta
+        map.updateSize();
+
+        // Ambil keseluruhan batas wilayah RT
+        var extent = targetLayer.getSource().getExtent();
+
+        // Pastikan extent valid
+        if (!extent || !extent.every(Number.isFinite)) {
+            console.error('Extent wilayah tidak valid.');
+            return;
+        }
+
+        // Zoom otomatis agar seluruh wilayah terlihat
+        map.getView().fit(extent, {
+            size: map.getSize(),
+            padding: [50, 50, 50, 50],
+            maxZoom: 16,
+            duration: 0
+        });
+
+    }, 500);
+
+});
+</script>
+
+<script>
+// ==========================================
+// AUTO ZOOM PETA KELURAHAN SUMAMPIR
+// ==========================================
+
+window.addEventListener('load', function () {
+
+    setTimeout(function () {
+
+        if (
+            typeof map === 'undefined' ||
+            typeof ol === 'undefined'
+        ) {
+            console.error('OpenLayers map tidak ditemukan.');
+            return;
+        }
+
+        // Perbarui ukuran kanvas peta
+        map.updateSize();
+
+        // Ambil seluruh layer
+        var allLayers = map.getLayers().getArray();
+
+        // Cari layer RT dan RW
+        var targetLayers = allLayers.filter(function(layer) {
+
+            var layerName = String(
+                layer.get('popuplayertitle') || ''
+            ).trim().toLowerCase();
+
+            return layerName === 'rt' || layerName === 'rw';
+
+        });
+
+        // Buat extent kosong
+        var extent = ol.extent.createEmpty();
+
+        var foundLayer = 0;
+
+        // Gabungkan cakupan seluruh layer RT dan RW
+        targetLayers.forEach(function(layer) {
+
+            var source = layer.getSource();
+
+            if (!source || typeof source.getExtent !== 'function') {
+                return;
+            }
+
+            var layerExtent = source.getExtent();
+
+            if (
+                layerExtent &&
+                layerExtent.every(Number.isFinite) &&
+                !ol.extent.isEmpty(layerExtent)
+            ) {
+
+                ol.extent.extend(extent, layerExtent);
+                foundLayer++;
+
+            }
+
+        });
+
+        // Periksa hasil pencarian layer
+        if (foundLayer === 0 || ol.extent.isEmpty(extent)) {
+            console.warn('Extent RT/RW tidak ditemukan.');
+            return;
+        }
+
+        // Zoom ke seluruh wilayah RT/RW
+        map.getView().fit(extent, {
+
+            size: map.getSize(),
+
+            // Jarak tepi peta
+            padding: [20, 20, 20, 20],
+
+            // Batas zoom maksimum
+            maxZoom: 18,
+
+            duration: 0
+
+        });
+
+        console.log('Auto zoom wilayah RT/RW berhasil.');
+
+    }, 500);
+
+});
+</script>
+</body>
+</html>
