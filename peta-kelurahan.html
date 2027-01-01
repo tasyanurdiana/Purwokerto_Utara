@@ -1,18 +1,306 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="id">
+
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Website informasi Kelurahan Sumampir, Kecamatan Purwokerto Utara, Kabupaten Banyumas."><meta name="theme-color" content="#164235">
-<title>Peta Kelurahan | Kelurahan Sumampir</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="description"
+        content="Peta interaktif Kelurahan Sumampir, Kecamatan Purwokerto Utara, Kabupaten Banyumas.">
+
+    <meta name="theme-color" content="#164235">
+
+    <title>Peta Kelurahan | Kelurahan Sumampir</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <style>
+        /* AREA PETA */
+
+        .map-section {
+            width: 100%;
+        }
+
+        .map-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .map-toolbar h2 {
+            margin-bottom: 8px;
+        }
+
+        .map-toolbar p {
+            margin: 0;
+        }
+
+        .map-frame {
+            position: relative;
+            width: 100%;
+            height: clamp(450px, 75vh, 850px);
+            overflow: hidden;
+            border: 1px solid #e2e8e4;
+            border-radius: 14px;
+            background: #f2f5f3;
+        }
+
+        .map-frame iframe {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .map-note {
+            margin-top: 16px;
+            padding: 15px 18px;
+            border-radius: 10px;
+            background: #edf5ef;
+            color: #41634e;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 768px) {
+
+            .map-toolbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .map-frame {
+                height: 70vh;
+                min-height: 420px;
+                border-radius: 9px;
+            }
+
+            .map-note {
+                font-size: 13px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-<header class="site-header"><div class="container header-inner">
-<a class="brand" href="index.html" aria-label="Beranda Kelurahan Sumampir"><span class="brand-mark">S</span><span class="brand-copy"><strong>KELURAHAN SUMAMPIR</strong><small>Kecamatan Purwokerto Utara</small></span></a>
-<button class="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false">☰</button><nav class="main-nav" aria-label="Navigasi utama"><a class="" href="index.html">Beranda</a><a class="" href="profil.html">Profil Kelurahan</a><a class="nav-map" href="peta-kecamatan.html">Peta Kecamatan</a><a class="nav-map" href="peta-kelurahan.html">Peta Kelurahan</a><a class="" href="pemerintahan.html">Pemerintahan</a><a class="" href="potensi.html">Potensi</a><a class="" href="galeri.html">Galeri</a><a class="" href="kontak.html">Kontak</a></nav></div></header>
-<main><section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="index.html">Beranda</a> / Peta Kelurahan</div><p class="eyebrow">Informasi spasial</p><h1>Peta Kelurahan</h1><p>Peta batas dan detail wilayah Kelurahan Sumampir, Kecamatan Purwokerto Utara.</p></div></section><section class="container section"><div class="map-toolbar"><div><h2>Peta Administrasi Kelurahan Sumampir</h2><p>Direncanakan memuat batas wilayah, RT/RW, jalan, sungai, dan fasilitas umum sesuai layer QGIS.</p></div><span class="button button-secondary button-small" aria-disabled="true">Peta belum diintegrasikan</span></div><div class="map-frame"><div class="map-placeholder"><div class="map-placeholder-inner"><div class="map-placeholder-icon">⌖</div><h3>Peta Kelurahan Sumampir akan ditampilkan di sini</h3><p>Tempatkan seluruh hasil ekspor qgis2web untuk Kelurahan Sumampir di folder <code>maps/kelurahan/</code>. Setelah file <code>index.html</code> tersedia, area ini siap menampilkan peta interaktif.</p></div></div></div><div class="steps"><div class="step-card"><strong>01 · Siapkan layer</strong><span>Periksa batas kelurahan, RT/RW, jalan, dan atribut di QGIS.</span></div><div class="step-card"><strong>02 · Ekspor dari QGIS</strong><span>Ekspor menggunakan qgis2web dengan output Leaflet.</span></div><div class="step-card"><strong>03 · Masukkan ke website</strong><span>Salin seluruh hasil ekspor ke maps/kelurahan/.</span></div></div></section></main>
-<footer class="site-footer"><div class="container"><div class="footer-top"><div class="footer-brand"><strong>PEMERINTAH KELURAHAN SUMAMPIR</strong><p>Kecamatan Purwokerto Utara, Kabupaten Banyumas, Jawa Tengah. Website informasi wilayah dan pemerintahan kelurahan.</p></div><nav class="footer-links" aria-label="Navigasi footer"><a href="profil.html">Profil</a><a href="peta-kecamatan.html">Peta Kecamatan</a><a href="peta-kelurahan.html">Peta Kelurahan</a><a href="pemerintahan.html">Pemerintahan</a><a href="kontak.html">Kontak</a></nav></div><div class="footer-bottom"><p>© <span data-year></span> Pemerintah Kelurahan Sumampir.</p><p>Informasi yang belum tersedia akan dilengkapi berdasarkan data resmi.</p></div></div></footer>
-<script src="assets/js/main.js"></script>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="container header-inner">
+
+            <a class="brand" href="index.html"
+                aria-label="Beranda Kelurahan Sumampir">
+
+                <span class="brand-mark">S</span>
+
+                <span class="brand-copy">
+                    <strong>KELURAHAN SUMAMPIR</strong>
+                    <small>Kecamatan Purwokerto Utara</small>
+                </span>
+
+            </a>
+
+            <button class="menu-toggle"
+                type="button"
+                aria-label="Buka menu"
+                aria-expanded="false">
+                ☰
+            </button>
+
+            <nav class="main-nav" aria-label="Navigasi utama">
+
+                <a href="index.html">Beranda</a>
+
+                <a href="profil.html">Profil Kelurahan</a>
+
+                <a class="nav-map"
+                    href="peta-kecamatan.html">
+                    Peta Kecamatan
+                </a>
+
+                <a class="nav-map"
+                    href="peta-kelurahan.html"
+                    aria-current="page">
+                    Peta Kelurahan
+                </a>
+
+                <a href="pemerintahan.html">Pemerintahan</a>
+
+                <a href="potensi.html">Potensi</a>
+
+                <a href="galeri.html">Galeri</a>
+
+                <a href="kontak.html">Kontak</a>
+
+            </nav>
+        </div>
+    </header>
+
+
+    <!-- KONTEN UTAMA -->
+    <main>
+
+        <!-- JUDUL HALAMAN -->
+        <section class="page-hero">
+            <div class="container">
+
+                <div class="breadcrumbs">
+                    <a href="index.html">Beranda</a>
+                    / Peta Kelurahan
+                </div>
+
+                <p class="eyebrow">
+                    Informasi Spasial
+                </p>
+
+                <h1>Peta Kelurahan</h1>
+
+                <p>
+                    Peta batas administrasi dan informasi geografis
+                    Kelurahan Sumampir, Kecamatan Purwokerto Utara.
+                </p>
+
+            </div>
+        </section>
+
+
+        <!-- AREA PETA -->
+        <section class="container section map-section">
+
+            <div class="map-toolbar">
+
+                <div>
+                    <h2>
+                        Peta Administrasi Kelurahan Sumampir
+                    </h2>
+
+                    <p>
+                        Jelajahi batas wilayah RT/RW, jaringan jalan,
+                        sungai, dan fasilitas umum di Kelurahan Sumampir.
+                    </p>
+                </div>
+
+                <a
+                    href="maps/kelurahan/index.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="button button-secondary button-small">
+
+                    Buka Peta Terpisah ↗
+
+                </a>
+
+            </div>
+
+
+            <!-- IFRAME PETA QGIS -->
+            <div class="map-frame">
+
+                <iframe
+                    src="maps/kelurahan/index.html"
+                    title="Peta Interaktif Kelurahan Sumampir"
+                    loading="lazy"
+                    allowfullscreen>
+
+                    Browser Anda tidak mendukung tampilan peta
+                    dalam iframe.
+
+                </iframe>
+
+            </div>
+
+
+            <!-- KETERANGAN -->
+            <div class="map-note">
+
+                <strong>Petunjuk penggunaan:</strong>
+
+                Gunakan tombol zoom untuk memperbesar atau memperkecil
+                peta. Anda juga dapat menggeser peta dan menggunakan
+                kontrol layer untuk menampilkan informasi geografis
+                yang diperlukan.
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <div class="footer-top">
+
+                <div class="footer-brand">
+
+                    <strong>
+                        PEMERINTAH KELURAHAN SUMAMPIR
+                    </strong>
+
+                    <p>
+                        Kecamatan Purwokerto Utara,
+                        Kabupaten Banyumas, Jawa Tengah.
+                        Website informasi wilayah dan
+                        pemerintahan kelurahan.
+                    </p>
+
+                </div>
+
+                <nav class="footer-links"
+                    aria-label="Navigasi footer">
+
+                    <a href="profil.html">Profil</a>
+
+                    <a href="peta-kecamatan.html">
+                        Peta Kecamatan
+                    </a>
+
+                    <a href="peta-kelurahan.html">
+                        Peta Kelurahan
+                    </a>
+
+                    <a href="pemerintahan.html">
+                        Pemerintahan
+                    </a>
+
+                    <a href="kontak.html">Kontak</a>
+
+                </nav>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <p>
+                    © <span data-year></span>
+                    Pemerintah Kelurahan Sumampir.
+                </p>
+
+                <p>
+                    Informasi yang belum tersedia akan dilengkapi
+                    berdasarkan data resmi.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT WEBSITE -->
+    <script src="assets/js/main.js"></script>
+
 </body>
 </html>
