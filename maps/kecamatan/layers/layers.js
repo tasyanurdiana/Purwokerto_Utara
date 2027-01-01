@@ -465,7 +465,7 @@ lyr_FoodDrink_17.setZIndex(42);
 // ==========================================
 
 // Grendeng menghilang saat zoom terlalu dekat
-lyr_poly_grendeng_1.setMinResolution(3);
+lyr_poly_grendeng_1.setMinResolution(2);
 
 // Karangwangkal menghilang saat zoom terlalu dekat
-lyr_poly_karangwangkal_3.setMinResolution(3);
+lyr_poly_karangwangkal_3.setMinResolution(2);
